@@ -23,7 +23,6 @@ const HEAD_META = {
         'description': 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand — filling every skill gap without friction.',
         'email': 'contact@devoid.pro',
         'areaServed': 'Worldwide',
-        'serviceType': ['Engineering Staff Augmentation', 'Technical Team Extension', 'On-Demand Engineering Teams'],
         'sameAs': [
           'https://www.linkedin.com/company/devoid-pro',
           'https://x.com/devoidpro',
