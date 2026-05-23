@@ -41,6 +41,7 @@ function updateHead(meta) {
   setMeta('property', 'og:image:alt',   'Devoid logo');
 
   setMeta('name', 'twitter:card',        'summary_large_image');
+  setMeta('name', 'twitter:site',        '@devoidpro');
   setMeta('name', 'twitter:title',       meta.ogTitle || meta.title || 'Devoid');
   setMeta('name', 'twitter:description', meta.description || '');
   setMeta('name', 'twitter:image',       meta.ogImage || 'https://devoid.pro/ass/devoid_pro_logo.png');

@@ -16,18 +16,33 @@ const HEAD_META = {
         '@type': 'Organization',
         '@id': 'https://devoid.pro/#organization',
         'name': 'Devoid',
+        'alternateName': ['Devoid Pro', 'devoid.pro'],
         'url': 'https://devoid.pro',
         'logo': { '@type': 'ImageObject', 'url': 'https://devoid.pro/ass/devoid_pro_logo.png' },
+        'image': 'https://devoid.pro/ass/devoid_pro_logo.png',
         'description': 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand — filling every skill gap without friction.',
+        'email': 'contact@devoid.pro',
         'areaServed': 'Worldwide',
         'serviceType': ['Engineering Staff Augmentation', 'Technical Team Extension', 'On-Demand Engineering Teams'],
-        'sameAs': ['https://www.linkedin.com/company/devoid-pro']
+        'sameAs': [
+          'https://www.linkedin.com/company/devoid-pro',
+          'https://x.com/devoidpro',
+          'https://www.instagram.com/devoid.pro'
+        ],
+        'contactPoint': {
+          '@type': 'ContactPoint',
+          'contactType': 'customer service',
+          'email': 'contact@devoid.pro',
+          'availableLanguage': 'English'
+        }
       },
       {
         '@type': 'WebSite',
         '@id': 'https://devoid.pro/#website',
         'url': 'https://devoid.pro',
         'name': 'Devoid',
+        'alternateName': 'Devoid Pro',
+        'description': 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand — filling every skill gap without friction.',
         'publisher': { '@id': 'https://devoid.pro/#organization' }
       }
     ]
