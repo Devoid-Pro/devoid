@@ -1,4 +1,5 @@
 import { render as renderHome }        from './pages/home.js';
+import { render as renderHowItWorks }  from './pages/how-it-works.js';
 import { render as renderWritings }    from './pages/writings.js';
 import { render as renderWritingItem } from './pages/writing-item.js';
 
@@ -83,6 +84,7 @@ function setCanonical(href) {
 
 var routes = [
   { path: '/',             render: renderHome        },
+  { path: '/how-it-works', render: renderHowItWorks  },
   { path: '/writings',     render: renderWritings    },
   { path: '/writing/:id',  render: renderWritingItem },
 ];

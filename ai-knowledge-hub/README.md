@@ -41,6 +41,7 @@ devoid/
     footer.js             ← createFooter() → HTML string
   pages/
     home.js               ← Landing page — export function render(appEl, params, updateHead)
+    how-it-works.js       ← How It Works — export function render(...)
     writings.js           ← Writings listing — export function render(...)
     writing-item.js       ← Post detail — export function render(...)
   ass/
@@ -61,6 +62,7 @@ devoid/
 | URL | Page module | Notes |
 | --- | --- | --- |
 | `/` | `pages/home.js` | Landing page, dark hero |
+| `/how-it-works` | `pages/how-it-works.js` | Static content page — reuses `/writings`' 10% gutter theme |
 | `/writings` | `pages/writings.js` | Blog listing |
 | `/writing/:id` | `pages/writing-item.js` | Post detail — `:id` is the integer blog id |
 
@@ -72,6 +74,7 @@ Legacy `.html` URLs (e.g. `/writings.html`) are silently redirected to clean pat
 
 | Task | Read |
 | --- | --- |
+| Editing the How It Works page | `pages/how-it-works.md` |
 | Adding a new writing/blog post | `pages/writings.md` |
 | Editing writing content / detail page layout | `pages/writing-item.md` |
 | Creating a new page | `architecture.md` + `design-system.md` + `rules.md` |

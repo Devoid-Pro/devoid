@@ -34,9 +34,10 @@ app.js
 
 ```js
 var routes = [
-  { path: '/',            render: renderHome        },
-  { path: '/writings',   render: renderWritings    },
-  { path: '/writing/:id', render: renderWritingItem },
+  { path: '/',             render: renderHome        },
+  { path: '/how-it-works', render: renderHowItWorks  },
+  { path: '/writings',     render: renderWritings    },
+  { path: '/writing/:id',  render: renderWritingItem },
 ];
 ```
 
@@ -93,7 +94,7 @@ export function createNav(isDark = false, activePage = null) → string
 
 - `isDark = true` — dark/hero variant: `text-off-white`, logo uses `mix-blend-mode: screen`, no `border-b` on wrapper.
 - `isDark = false` — light variant: `text-off-black`, logo uses `filter: invert(1); mix-blend-mode: multiply`, `border-b border-c-300`.
-- `activePage = 'writings'` — adds `aria-current="page"` to the Writings link.
+- `activePage = 'writings'` or `'how-it-works'` — adds `aria-current="page"` to the matching nav link (Writings or How It Works).
 - Returns an HTML string — call inside a template literal: `${createNav(false, 'writings')}`.
 - Includes the `#mobile-menu` overlay HTML (hidden by default). The open/close logic is in `app.js`.
 - All internal links use `data-link` attribute so `app.js` intercepts them.

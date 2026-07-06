@@ -1,7 +1,7 @@
 /**
  * Nav component
  * @param {boolean} isDark  - true on the dark hero landing page
- * @param {string|null} activePage - 'writings' to mark that link active; null otherwise
+ * @param {string|null} activePage - 'how-it-works' or 'writings' to mark that link active; null otherwise
  * @returns {string} HTML string
  */
 export function createNav(isDark = false, activePage = null) {
@@ -10,6 +10,7 @@ export function createNav(isDark = false, activePage = null) {
     ? 'mix-blend-mode: screen; height: 36px; width: auto'
     : 'height: 36px; width: auto; filter: invert(1); mix-blend-mode: multiply;';
   const wrapperBorder = isDark ? '' : 'border-b border-c-300';
+  const howItWorksActive = activePage === 'how-it-works' ? ' aria-current="page"' : '';
   const writingsActive = activePage === 'writings' ? ' aria-current="page"' : '';
 
   return `
@@ -19,6 +20,16 @@ export function createNav(isDark = false, activePage = null) {
         <a href="/" data-link>
           <img src="/ass/devoid_pro_logo.png" alt="Devoid" class="inline-block"
             style="${logoStyle}" />
+        </a>
+
+        <a class="group relative hidden items-center gap-1 rounded-md text-center text-sm transition-opacity hover:opacity-70 active:opacity-100 lg:flex"
+          href="/how-it-works" data-link${howItWorksActive}>
+          How It Works
+          <svg viewBox="0 0 10 9"
+            class="inline-block fill-current size-2.5 opacity-0 transition-opacity group-hover:opacity-100"
+            preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.52614 8.72409L4.75519 7.96238L7.66357 5.05399H0.249512V3.94604H7.66357L4.75519 1.04689L5.52614 0.27594L9.75022 4.50002L5.52614 8.72409Z"></path>
+          </svg>
         </a>
 
         <a class="group relative hidden items-center gap-1 rounded-md text-center text-sm transition-opacity hover:opacity-70 active:opacity-100 lg:flex"
@@ -63,6 +74,11 @@ export function createNav(isDark = false, activePage = null) {
       </div>
       <!-- Menu links -->
       <nav style="display:flex;flex-direction:column;padding:32px 24px;gap:0;">
+        <a href="/how-it-works" data-link${howItWorksActive}
+          style="display:block;padding:16px 0;font-size:20px;font-weight:450;color:#140E00;text-decoration:none;border-bottom:1px solid #E8E3DC;transition:opacity 0.2s;"
+          onmouseenter="this.style.opacity='0.6'" onmouseleave="this.style.opacity='1'">
+          How It Works
+        </a>
         <a href="/writings" data-link${writingsActive}
           style="display:block;padding:16px 0;font-size:20px;font-weight:450;color:#140E00;text-decoration:none;border-bottom:1px solid #E8E3DC;transition:opacity 0.2s;"
           onmouseenter="this.style.opacity='0.6'" onmouseleave="this.style.opacity='1'">

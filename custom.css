@@ -289,6 +289,142 @@ html {
 }
 
 /* ============================================================
+   How It Works page (pages/how-it-works.js → /how-it-works route)
+   ============================================================ */
+
+.hiw-lead-heading {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+  color: #140e00;
+  margin-bottom: 16px;
+}
+
+.hiw-lead-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4a4035;
+  margin-bottom: 64px;
+}
+
+.hiw-step {
+  display: flex;
+  gap: 32px;
+  padding: 48px 0;
+  border-top: 1px solid #eae5de;
+}
+
+.hiw-step-number {
+  flex-shrink: 0;
+  width: 64px;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  color: #d8d2c8;
+}
+
+.hiw-step-body { flex: 1; min-width: 0; }
+
+.hiw-step-title {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: #1a1512;
+  margin-bottom: 16px;
+}
+
+.hiw-step-text { font-size: 16px; line-height: 1.85; color: #4a4035; }
+.hiw-step-text p { margin-bottom: 16px; }
+.hiw-step-text p:last-child { margin-bottom: 0; }
+
+.hiw-list { list-style: none; margin: 16px 0; padding: 0; }
+.hiw-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a4035;
+}
+.hiw-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9c0b4;
+}
+
+.hiw-section-title {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: #140e00;
+  margin-top: 64px;
+  margin-bottom: 20px;
+}
+
+.hiw-section-text { font-size: 16px; line-height: 1.85; color: #4a4035; margin-bottom: 16px; }
+
+.hiw-section-subhead {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  color: #1a1512;
+}
+
+.hiw-compare {
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+  margin-bottom: 64px;
+}
+
+.hiw-compare-col {
+  flex: 1;
+  border: 1px solid #eae5de;
+  border-radius: 4px;
+  padding: 32px;
+}
+
+.hiw-compare-col--devoid { background: #f2eee8; }
+
+.hiw-compare-label {
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: -0.2px;
+  color: #9a8f82;
+  margin-bottom: 12px;
+}
+
+.hiw-compare-value {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  color: #1a1512;
+}
+
+@media (max-width: 1023px) {
+  .hiw-lead-heading { font-size: 22px; }
+  .hiw-step { flex-direction: column; gap: 12px; padding: 36px 0; }
+  .hiw-step-number { font-size: 28px; width: auto; }
+  .hiw-step-title { font-size: 20px; }
+  .hiw-section-title { font-size: 22px; margin-top: 48px; }
+  .hiw-compare { flex-direction: column; gap: 16px; margin-top: 32px; margin-bottom: 48px; }
+}
+
+/* ============================================================
    Skeleton loaders (blog card shimmer)
    ============================================================ */
 
