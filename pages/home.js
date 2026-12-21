@@ -224,8 +224,12 @@ export function render(appEl, _params, updateHead) {
           <div class="dv-rule"></div>
           <div class="dv-brands__body">
             <p class="dv-brands__caption">Growing products like ResumeLog and UpStore</p>
-            <div class="dv-brands__row">
-              <div class="dv-brands__list">${BRANDS}</div>
+            <div class="dv-brands__row" id="dv-brands-row">
+              <div class="dv-brands__track" id="dv-brands-track">
+                <div class="dv-brands__list">${BRANDS}</div>
+                <div class="dv-brands__list" aria-hidden="true">${BRANDS}</div>
+                <div class="dv-brands__list" aria-hidden="true">${BRANDS}</div>
+              </div>
               <div class="dv-brands__fade" aria-hidden="true"></div>
             </div>
           </div>
@@ -325,6 +329,7 @@ export function render(appEl, _params, updateHead) {
   initMenu(appEl);
   initFaq(appEl);
   initCarousel(appEl);
+  initBrandStrip(appEl);
   initNewsletter(appEl);
 }
 
@@ -457,6 +462,104 @@ function initCarousel(root) {
     paint(false);
   };
   window.addEventListener('resize', onResize);
+}
+
+/**
+ * Brand strip: an endless marquee that drifts left on its own and can be
+ * dragged (mouse, pen or touch). Throwing it keeps momentum, then auto-scroll
+ * eases back in. Three copies of the list make the loop seamless.
+ */
+function initBrandStrip(root) {
+  const row = root.querySelector('#dv-brands-row');
+  const track = root.querySelector('#dv-brands-track');
+  if (!row || !track) return;
+
+  const AUTO_SPEED = -40;           /* px per second; negative = drifts left */
+  const FRICTION = 0.0035;          /* momentum decay per ms after a throw */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let copyW = track.firstElementChild.offsetWidth;   /* width of one list copy */
+  let x = 18 - copyW;               /* 2nd copy starts 18px in, as in Figma */
+  let velocity = reduceMotion ? 0 : AUTO_SPEED;      /* px/s */
+  let dragging = false;
+  let hovering = false;
+  let lastX = 0;
+  let lastT = 0;
+  let dragV = 0;
+  let last = performance.now();
+
+  /* Keep x inside (−copyW, 0] so the copies always cover the visible area */
+  function wrap() {
+    if (copyW <= 0) return;
+    while (x > 0) x -= copyW;
+    while (x <= -copyW) x += copyW;
+  }
+
+  function frame(now) {
+    if (!track.isConnected) return;               /* route changed — stop */
+    const dt = Math.min(now - last, 64);          /* clamp after tab switches */
+    last = now;
+
+    if (!dragging) {
+      const target = reduceMotion ? 0 : (hovering ? AUTO_SPEED * 0.35 : AUTO_SPEED);
+      /* Ease the current speed (e.g. a throw) back toward the auto speed */
+      velocity += (target - velocity) * Math.min(1, FRICTION * dt);
+      x += (velocity * dt) / 1000;
+    }
+    wrap();
+    track.style.transform = `translate3d(${x}px, 0, 0)`;
+    requestAnimationFrame(frame);
+  }
+
+  row.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastT = performance.now();
+    dragV = 0;
+    row.classList.add('is-dragging');
+    row.setPointerCapture(e.pointerId);
+  });
+
+  row.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    x += dx;
+    /* Smoothed drag speed, so letting go "throws" the strip */
+    const instV = (dx / Math.max(now - lastT, 1)) * 1000;
+    dragV = dragV * 0.6 + instV * 0.4;
+    lastX = e.clientX;
+    lastT = now;
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    row.classList.remove('is-dragging');
+    /* Ignore stale speed if the pointer rested before release */
+    velocity = performance.now() - lastT > 100 ? 0 : Math.max(-3000, Math.min(3000, dragV));
+  };
+  row.addEventListener('pointerup', endDrag);
+  row.addEventListener('pointercancel', endDrag);
+  row.addEventListener('lostpointercapture', endDrag);
+
+  row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  row.addEventListener('pointerleave', () => { hovering = false; });
+
+  /* Re-measure once web fonts settle and on resize (copy width changes) */
+  const remeasure = () => {
+    const w = track.firstElementChild.offsetWidth;
+    if (w && w !== copyW) { x = (x / copyW) * w; copyW = w; }
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  const onResize = () => {
+    if (!track.isConnected) { window.removeEventListener('resize', onResize); return; }
+    remeasure();
+  };
+  window.addEventListener('resize', onResize);
+
+  requestAnimationFrame(frame);
 }
 
 function initNewsletter(root) {

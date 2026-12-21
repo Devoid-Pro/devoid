@@ -367,22 +367,37 @@
   position: relative;
   width: 1157px;
   max-width: 100%;
-  height: 32px;
+  height: 56px;              /* 32px strip + 12px of extra grab area above and below */
+  margin: -12px 0;
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;       /* horizontal drags move the strip, vertical swipes still scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dv-brands__row.is-dragging { cursor: grabbing; }
+.dv-brands__track {
+  position: absolute;
+  left: 0;
+  top: 13.5px;               /* 12px grab padding + 1.5px Figma offset */
+  display: flex;
+  will-change: transform;
 }
 .dv-brands__list {
-  position: absolute;
-  left: 50%;
-  top: 1.5px;
-  transform: translateX(calc(-50% + 9px));
+  flex: none;
   display: flex;
   align-items: center;
   gap: 48px;
+  padding-right: 48px;       /* keeps the 48px rhythm across the seam between copies */
   white-space: nowrap;
 }
+.dv-brands__list img { pointer-events: none; -webkit-user-drag: none; }
 .dv-brands__fade {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 32px;
   pointer-events: none;
   background: linear-gradient(90deg, #fcfcfc 3.77%, rgba(255,255,255,0) 34.6%, rgba(255,255,255,0) 65.4%, #fcfcfc 95.4%);
 }
@@ -1011,9 +1026,8 @@
 
   .dv-brands { margin-top: 64px; }
   .dv-brands__body { height: auto; padding: 40px 0; gap: 28px; }
-  .dv-brands__row { height: auto; overflow: visible; width: calc(100% - 40px); }
-  .dv-brands__list { position: static; transform: none; flex-wrap: wrap; justify-content: center; gap: 20px 32px; }
-  .dv-brands__fade { display: none; }
+  .dv-brands__row { width: 100%; }
+  .dv-brands__list { gap: 36px; padding-right: 36px; }
 
   .dv-eng { flex-direction: column; align-items: stretch; padding-bottom: 64px; }
   .dv-eng__media { width: 100%; }
