@@ -552,6 +552,8 @@
   transition: opacity .55s ease, background-color .55s ease;
 }
 .dv-story.is-active { background: var(--dv-blue); opacity: 1; }
+.dv-story:not(.is-active) { cursor: pointer; }
+.dv-story:not(.is-active):hover { opacity: .55; }
 .dv-story__content {
   width: 50%;
   padding: 36px 40px;

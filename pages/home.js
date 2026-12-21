@@ -450,6 +450,17 @@ function initCarousel(root) {
     dot.addEventListener('click', () => { normalize(); go(n + Number(dot.dataset.dot)); });
   });
 
+  /* Clicking a dimmed side card brings it to the centre */
+  cards.forEach((card, i) => {
+    card.addEventListener('click', (e) => {
+      if (i === index) return;               /* active card: links work as usual */
+      e.preventDefault();                    /* don't follow "Read the story" on a side card */
+      const delta = i - index;               /* −1 = left card, +1 = right card */
+      normalize();
+      go(index + delta);
+    });
+  });
+
   /* Swipe on touch devices */
   let startX = null;
   track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
