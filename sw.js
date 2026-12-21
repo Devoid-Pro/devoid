@@ -1,14 +1,20 @@
-var CACHE = 'devoid-v1';
+var CACHE = 'devoid-v2';
 
 var PRECACHE = [
   '/',
   '/app.js',
   '/styles.css',
   '/custom.css',
+  '/landing.css',
+  '/pages/home.js',
+  '/components/landing-nav.js',
+  '/components/landing-footer.js',
   '/blogs.json',
   '/ass/devoid_pro_logo.png',
   '/ass/devoid_mini_logo.jpg',
   '/ass/devoid_hero_bg.jpg',
+  '/ass/figma/product-engineering.png',
+  '/ass/figma/bento-image.png',
   '/ass/blog-bg/blog-1.png',
   '/ass/social/linkedin.svg',
   '/ass/social/x.svg',

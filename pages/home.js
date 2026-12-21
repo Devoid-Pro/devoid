@@ -1,13 +1,18 @@
-import { createNav } from '../components/nav.js';
-import { createFooter } from '../components/footer.js';
+import { createLandingNav, AUDIT_HREF } from '../components/landing-nav.js';
+import { createLandingFooter } from '../components/landing-footer.js';
+
+const F = '/ass/figma/';
+
+const TITLE = 'Devoid — Embedded Product Engineering & Growth Team for Startups';
+const DESCRIPTION = 'Devoid is the embedded product engineering and go-to-market team for startups. We plug specialists into your team so you can build faster and reach the people who need what you built.';
 
 const HEAD_META = {
-  title: 'Devoid — Scale Engineering Teams Without Friction',
-  description: 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand. Fill every skill gap and scale your team without friction.',
+  title: TITLE,
+  description: DESCRIPTION,
   canonical: 'https://devoid.pro/',
   ogType: 'website',
   ogUrl: 'https://devoid.pro/',
-  ogTitle: 'Devoid — Scale Engineering Teams Without Friction',
+  ogTitle: TITLE,
   ogImage: 'https://devoid.pro/ass/devoid_pro_logo.png',
   jsonLd: JSON.stringify({
     '@context': 'https://schema.org',
@@ -20,7 +25,7 @@ const HEAD_META = {
         'url': 'https://devoid.pro',
         'logo': { '@type': 'ImageObject', 'url': 'https://devoid.pro/ass/devoid_pro_logo.png' },
         'image': 'https://devoid.pro/ass/devoid_pro_logo.png',
-        'description': 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand — filling every skill gap without friction.',
+        'description': DESCRIPTION,
         'email': 'contact@devoid.pro',
         'areaServed': 'Worldwide',
         'sameAs': [
@@ -41,12 +46,120 @@ const HEAD_META = {
         'url': 'https://devoid.pro',
         'name': 'Devoid',
         'alternateName': 'Devoid Pro',
-        'description': 'Devoid connects companies with elite engineers, PMs, QA, DevOps, and UI/UX designers on demand — filling every skill gap without friction.',
+        'description': DESCRIPTION,
         'publisher': { '@id': 'https://devoid.pro/#organization' }
       }
     ]
   })
 };
+
+/* ─── Content ───────────────────────────────────────────────────────────── */
+
+const STORIES = [
+  {
+    name: 'ResumeLog',
+    title: 'turned a crowded category into one clear promise',
+    stats: [['[X%]', 'More organic traffic'], ['[X%]', 'Higher signup rate']],
+  },
+  {
+    name: 'UpStore',
+    title: 'made one store for everything easy to understand',
+    stats: [['[X]', 'New stores created'], ['[X%]', 'Trial-to-paid lift']],
+  },
+];
+
+/* Answers for items 2–6 are placeholders (not in the Figma file) — review copy. */
+const FAQS = [
+  ['How is Devoid different from a marketing agency?',
+   'Agencies usually work from outside and hand over deliverables. We join your team, learn your product deeply and can build the tools, pages and integrations that drive growth.'],
+  ['Do you only do marketing?',
+   'No. Devoid started as an engineering team and product engineering is still a core part of what we do. We can extend your team with engineers, designers and QA as well as growth specialists.'],
+  ['How fast can you start?',
+   'Usually within one to two weeks. We begin with a free growth audit, agree on scope, then plug the right specialists into your tools and sprint rhythm.'],
+  ['What does it cost?',
+   'There are no fixed packages. Scope, team size and pricing fit your stage and budget, from a single specialist to a full embedded pod.'],
+  ['What stage of company do you work with?',
+   'Mostly early-stage startups, from first launch to scaling past product-market fit, that have a product working and need the market to find it.'],
+  ['Can you guarantee results?',
+   'Nobody honest can guarantee outcomes. What we do guarantee is a clear plan, weekly visibility into what we ship and measure, and a team that adapts quickly to what the data shows.'],
+];
+
+const BRANDS = `
+  <div class="dv-brand dv-brand--top">
+    <img src="${F}brand-nexora.svg" alt="" width="24" height="24" />
+    <span class="dv-brand__antonio" style="width:49.5px;height:18.75px">Nexora</span>
+  </div>
+  <div class="dv-brand" style="gap:4.615px">
+    <img src="${F}brand-nexivo.svg" alt="" style="width:29.538px;height:23.631px" />
+    <span class="dv-brand__cabin">Nexivo</span>
+  </div>
+  <div class="dv-brand dv-brand--top">
+    <img src="${F}brand-nexora.svg" alt="" width="24" height="24" />
+    <span class="dv-brand__antonio" style="width:49.5px;height:18.75px">Nexora</span>
+  </div>
+  <div class="dv-brand" style="gap:8px">
+    <img src="${F}brand-braina.svg" alt="" style="width:30.769px;height:24px" />
+    <span class="dv-brand__farro" style="font-size:23.079px">Braina</span>
+  </div>
+  <div class="dv-brand">
+    <img src="${F}brand-fluxenta.svg" alt="" width="24" height="24" />
+    <span class="dv-brand__arial"><b>Flux</b>enta</span>
+  </div>
+  <div class="dv-brand dv-brand--top" style="gap:3.2px;height:24px">
+    <img src="${F}brand-synthora.svg" alt="" style="width:23.2px;height:23.2px" />
+    <span class="dv-brand__antonio" style="font-size:20.765px;width:72px;height:20px">Synthora</span>
+  </div>
+  <div class="dv-brand">
+    <img src="${F}brand-fluxenta.svg" alt="" width="24" height="24" />
+    <span class="dv-brand__arial"><b>Flux</b>enta</span>
+  </div>
+  <div class="dv-brand" style="gap:3.692px">
+    <img src="${F}brand-infera.svg" alt="" style="width:29.538px;height:19.025px" />
+    <span class="dv-brand__farro" style="font-size:23.959px">Infera</span>
+  </div>`;
+
+/* ─── Templates ─────────────────────────────────────────────────────────── */
+
+function storyCard(s) {
+  const stats = s.stats.map(([n, l]) => `
+    <div class="dv-story__stat"><p class="dv-story__num">${n}</p><p class="dv-story__lbl">${l}</p></div>`).join('');
+  return `
+    <article class="dv-story" aria-roledescription="slide" aria-label="${s.name}">
+      <div class="dv-story__content">
+        <p class="dv-story__name">${s.name}</p>
+        <h3 class="dv-story__title">How <b>${s.name}</b> ${s.title}</h3>
+        <div class="dv-story__stats">${stats}</div>
+        <a class="dv-story__read" href="mailto:contact@devoid.pro?subject=${encodeURIComponent(s.name + ' story')}" tabindex="-1">
+          Read the story
+          <img src="${F}chevron-right-dark.svg" alt="" aria-hidden="true" />
+        </a>
+      </div>
+      <div class="dv-story__media">
+        <img src="/ass/devoid_hero_bg.jpg" alt="" loading="lazy" decoding="async" />
+      </div>
+    </article>`;
+}
+
+function faqItem([q, a], i) {
+  const open = i === 0;
+  return `
+    <div class="dv-qa${open ? ' is-open' : ''}">
+      <button class="dv-qa__q" type="button" aria-expanded="${open}" aria-controls="dv-qa-${i}">
+        <span>${q}</span>
+        <img class="dv-qa__icon-open" src="${F}faq-plus.svg" alt="" aria-hidden="true" />
+        <img class="dv-qa__icon-close" src="${F}faq-remove.svg" alt="" aria-hidden="true" />
+      </button>
+      <div class="dv-qa__a" id="dv-qa-${i}" role="region"><div><p>${a}</p></div></div>
+    </div>`;
+}
+
+function card(title, body, tall = false) {
+  return `
+    <div class="dv-card${tall ? ' dv-card--tall' : ''}">
+      <h3 class="dv-card__title">${title}</h3>
+      <p class="dv-card__body">${body}</p>
+    </div>`;
+}
 
 /**
  * Renders the landing (home) page into appEl.
@@ -55,105 +168,306 @@ const HEAD_META = {
  * @param {function} updateHead
  */
 export function render(appEl, _params, updateHead) {
-  var slowConn = window.__devoidSlowConn;
+  const slowConn = window.__devoidSlowConn;
 
-  /* On slow/save-data connections skip the 1MB hero JPEG and use a CSS gradient */
-  var heroBgHtml = slowConn
-    ? '<div style="position:absolute;inset:0;background:linear-gradient(150deg,#1a100a 0%,#2d1f12 60%,#3d2a18 100%);"></div>'
-    : '<img id="hero-bg-img" alt="Devoid — scale engineering teams without friction"' +
-      ' class="pointer-events-none absolute h-full w-full select-none object-cover transition-transform duration-1000"' +
-      ' src="/ass/devoid_hero_bg.jpg" fetchpriority="high" decoding="async" width="1204" height="881"' +
-      ' style="position:absolute;height:100%;width:100%;inset:0px;color:transparent;opacity:0;transition:opacity 0.6s ease;" />' +
-      '<div class="absolute top-0 h-1/3 w-full bg-gradient-to-b from-black/30 via-75% to-transparent"></div>';
+  /* On slow/save-data connections skip the hero JPEG; the #c9d6dd block shows instead */
+  const heroImg = slowConn
+    ? ''
+    : '<img id="dv-hero-img" src="/ass/devoid_hero_bg.jpg" alt="Abstract dark mountain ridge lit by a glowing orange seam"' +
+      ' fetchpriority="high" decoding="async" width="2564" height="1536" />';
+
+  /* Carousel track holds three copies so it can loop endlessly in both directions */
+  const track = [...STORIES, ...STORIES, ...STORIES].map(storyCard).join('');
+  const dots = STORIES.map((s, i) =>
+    `<button class="dv-dot" type="button" data-dot="${i}" aria-label="Show ${s.name}"></button>`).join('');
 
   appEl.innerHTML = `
-    <div class="flex flex-col items-center bg-off-white text-off-black">
-      <div class="flex w-full max-w-[1204px] 2xl:max-w-[1440px] flex-col">
+  <div class="dv">
+    <div class="dv-frame">
+      <span class="dv-vline dv-vline--l" aria-hidden="true"></span>
+      <span class="dv-vline dv-vline--r" aria-hidden="true"></span>
 
-      <!-- Hero Section -->
-      <div class="relative box-border flex min-h-screen w-full flex-col md:h-[881px] md:min-h-auto lg:max-h-svh">
+      ${createLandingNav()}
 
-        <!-- Background Image / Gradient -->
-        <div class="absolute h-full w-full overflow-hidden transition-opacity duration-400 opacity-100">
-          ${heroBgHtml}
-        </div>
-
-        <!-- Hero Content -->
-        <div class="relative flex h-full grow flex-col items-center justify-center gap-12 overflow-hidden px-4 sm:gap-16 sm:px-8">
-
-          <!-- Navigation -->
-          <div class="w-full" style="opacity: 1; transform: none">
-            ${createNav(true, null)}
-          </div>
-
-          <!-- Hero Text + Form -->
-          <div class="flex h-full min-h-0 w-full max-w-[1172px] grow flex-col items-center lg:items-start lg:justify-start gap-28 sm:gap-24">
-            <div class="flex flex-col items-center gap-8 lg:items-start" style="opacity: 1; height: auto">
-
-              <!-- From Earth badge -->
-              <div class="flex justify-center lg:justify-start" style="opacity: 1; transform: none">
-                <a class="inline-flex items-center gap-1 rounded-[9px] bg-[#FFFEFC17] px-3 py-px font-450 text-xs transition-all duration-300 ease-in-out hover:backdrop-blur-sm border border-[#F7F4F04D] text-white"
-                  href="">
-                  <span class="leading-[26px]">From Earth</span>
-                  <svg viewBox="0 0 10 9" class="inline-block fill-current w-3" preserveAspectRatio="xMidYMid meet"
-                    aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5.52614 8.72409L4.75519 7.96238L7.66357 5.05399H0.249512V3.94604H7.66357L4.75519 1.04689L5.52614 0.27594L9.75022 4.50002L5.52614 8.72409Z"></path>
-                  </svg>
-                </a>
-              </div>
-
-              <!-- Heading -->
-              <h1 class="flex flex-wrap justify-center gap-3 font-light font-serif text-6xl text-c-50 leading-[75%] tracking-[-3.5px] antialiased sm:max-w-[696px] sm:text-8xl lg:justify-start">
-                <span>Scale</span><span>Teams</span><span>Without</span><span></span><span>Friction.</span>
-              </h1>
-
-              <!-- Subheading -->
-              <p class="flex w-full items-center text-center font-light text-c-50 text-xl sm:max-w-[400px] lg:max-w-[500px] lg:text-left">
-                Devoid connects companies with world class talent on demand,
-                without friction.
-              </p>
-            </div>
-
-            <!-- Email capture form -->
-            <div class="flex h-full w-full max-w-[450px] flex-col gap-4" style="opacity: 1; transform: none">
-              <form class="flex rounded-[14px] bg-[#F5F1EC]/70 p-[5px] font-inter backdrop-blur-xs mx-4 flex-col gap-6 sm:mx-0 sm:h-[54px] sm:w-full sm:flex-row sm:items-center sm:gap-0 lg:max-w-[5000px]">
-                <input required
-                  class="min-w-0 appearance-none placeholder-[#140E00]/60 outline-none disabled:opacity-50 sm:flex-1 pt-3 pl-2 sm:pt-0 sm:pl-[18px]"
-                  placeholder="Your email address" type="email" value="" />
-                <button
-                  class="inline-flex items-center justify-center gap-1 rounded-[11px] text-[15px] cursor-pointer font-inter font-[450] leading-[11px] tracking-[-0.2px] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-c-800 text-c-100 hover:bg-c-800/90 px-6 py-[17px] h-[45px] shrink-0 sm:flex sm:w-[140px]"
-                  type="submit">
-                  Contact Us
-                </button>
-              </form>
-              <div class="flex flex-col gap-2 text-center lg:text-left">
-                <span class="font-medium text-c-50 text-sm">Stay in the loop</span>
-                <span class="text-c-400 text-xs sm:text-sm">Get insights on scaling teams, hiring strategies, and product acceleration.</span>
-              </div>
+      <main>
+        <!-- Hero -->
+        <section class="dv-wrap">
+          <div class="dv-hero">
+            <h1 class="dv-hero__title">From zero dollars to<br><span class="dv-blue">1 million dollars.</span></h1>
+            <div class="dv-hero__side">
+              <p class="dv-body">Devoid is the embedded product engineering and go-to-market team for startups. We plug specialists into your team so you can build faster and reach the people who need what you built.</p>
+              <a class="dv-textlink" href="${AUDIT_HREF}">
+                <span>Book a free growth audit</span>
+                <img src="${F}arrow-up-right.svg" alt="" aria-hidden="true" />
+              </a>
             </div>
           </div>
+          <div class="dv-hero__media">${heroImg}</div>
+        </section>
+
+        <!-- The problem -->
+        <section class="dv-wrap dv-problem">
+          <p class="dv-problem__label">/The problem/</p>
+          <div class="dv-problem__col">
+            <h2 class="dv-problem__title">Nobody knows you exist. The product works, but <span class="dv-blue">your market has never heard of it.</span></h2>
+            <p class="dv-body">Today a small team can ship a product in weeks. The harder question is whether anyone notices. Most startups launch to silence, then spend months guessing at positioning, channels and messaging while the runway shrinks. Devoid fixes this by putting a real growth team inside yours.</p>
+          </div>
+          <div class="dv-stats">
+            <div class="dv-stat"><p class="dv-stat__num">04+</p><p class="dv-stat__label">Countries</p></div>
+            <div class="dv-stat"><p class="dv-stat__num">$500K+</p><p class="dv-stat__label">Passed by our clients</p></div>
+            <div class="dv-stat"><p class="dv-stat__num">25K+</p><p class="dv-stat__label">Active users generated<br>for clients</p></div>
+          </div>
+        </section>
+
+        <!-- Branding strip -->
+        <section class="dv-brands" aria-label="Products we grow">
+          <div class="dv-rule"></div>
+          <div class="dv-brands__body">
+            <p class="dv-brands__caption">Growing products like ResumeLog and UpStore</p>
+            <div class="dv-brands__row">
+              <div class="dv-brands__list">${BRANDS}</div>
+              <div class="dv-brands__fade" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="dv-rule"></div>
+        </section>
+
+        <!-- Product engineering -->
+        <section class="dv-wrap dv-eng" id="services">
+          <div class="dv-eng__copy">
+            <div class="dv-eng__text">
+              <h2 class="dv-h2">Product engineering</h2>
+              <p class="dv-eng__para">Build the product with the same team that helps you grow it. Devoid started as an engineering team, and it is still a core part of what we do. We extend your in-house team with experienced specialists who work in your repositories, tools and sprint rhythm, from the first prototype to a scaled product.</p>
+              <ul class="dv-checks">
+                <li><img src="${F}check.svg" alt="" aria-hidden="true" />Works in your repos, tools and sprint rhythm</li>
+                <li><img src="${F}check.svg" alt="" aria-hidden="true" />From first prototype to a scaled product</li>
+                <li><img src="${F}check.svg" alt="" aria-hidden="true" />Start with a single engineer or a full squad</li>
+              </ul>
+            </div>
+            <a class="dv-btn" href="mailto:contact@devoid.pro?subject=Talk%20about%20our%20team">
+              Talk to us about your team
+              <img class="dv-btn__arrow" src="${F}btn-arrow.svg" alt="" aria-hidden="true" />
+            </a>
+          </div>
+          <div class="dv-eng__media">
+            <img src="${F}product-engineering.png" alt="" loading="lazy" decoding="async" />
+          </div>
+        </section>
+
+        <div class="dv-rule"></div>
+
+        <!-- Client stories -->
+        <section class="dv-stories dv-bleed" id="stories" aria-roledescription="carousel" aria-label="Client stories">
+          <div class="dv-stories__head">
+            <h2 class="dv-stories__title">Products we’re helping the world find.<span>Engineering-led growth for startups</span><span>in crowded markets.</span></h2>
+            <div class="dv-controls">
+              <button class="dv-arrow" type="button" data-dir="-1" aria-label="Previous story">
+                <img src="${F}chevron-left.svg" alt="" aria-hidden="true" />
+              </button>
+              <button class="dv-arrow" type="button" data-dir="1" aria-label="Next story">
+                <img src="${F}chevron-right.svg" alt="" aria-hidden="true" />
+              </button>
+              <a class="dv-controls__cta" href="${AUDIT_HREF}">Book a free audit</a>
+            </div>
+          </div>
+          <div class="dv-viewport">
+            <div class="dv-track" id="dv-track">${track}</div>
+          </div>
+          <div class="dv-dots">${dots}</div>
+        </section>
+
+        <!-- We build products -->
+        <section class="dv-build" id="how-it-works">
+          <div class="dv-build__head">
+            <h2 class="dv-h2">We build products, <span class="dv-blue">so we know how to grow them.</span></h2>
+            <p class="dv-body">Strategy, design, content, engineering and QA working together as one embedded pod inside your team.</p>
+          </div>
+          <div class="dv-bento">
+            <div class="dv-bento__col">
+              ${card('Engineering-led growth', 'Most agencies can’t build. We can: free tools, integrations, programmatic SEO and onboarding fixes that other marketers can only suggest.')}
+              ${card('We learn your product first', 'Our team uses it, reads the code and docs, and talks to your customers before writing a word of copy.', true)}
+            </div>
+            <div class="dv-bento__col dv-bento__col--mid">
+              <div class="dv-bento__img"><img src="${F}bento-image.png" alt="" loading="lazy" decoding="async" /></div>
+              ${card('One team, not five vendors', 'Strategy, design, content, engineering and QA work together in one embedded pod.')}
+            </div>
+            <div class="dv-bento__col">
+              ${card('Vetted talent only', 'Every specialist passes a skills and communication screen before joining your team.')}
+              ${card('Tailored, built for startups', 'No fixed packages. Scope, team size and pricing fit your stage and budget. We move fast and stay lean.', true)}
+            </div>
+          </div>
+        </section>
+
+        <div class="dv-rule"></div>
+
+        <!-- FAQ -->
+        <div class="dv-faqsec">
+          <span class="dv-plus dv-plus--l" aria-hidden="true"></span>
+          <span class="dv-plus dv-plus--r" aria-hidden="true"></span>
+          <section class="dv-faq" id="faq">
+            <div class="dv-faq__head">
+              <h2 class="dv-faq__title">Your questions, <span class="dv-blue">answered</span></h2>
+              <p class="dv-faq__sub">Quick answers about working with Devoid.</p>
+            </div>
+            <div class="dv-faq__list">${FAQS.map(faqItem).join('')}</div>
+          </section>
         </div>
-      </div>
+      </main>
 
-      <!-- Footer -->
-      ${createFooter()}
-
-      </div>
+      ${createLandingFooter()}
     </div>
-  `;
+  </div>`;
 
   updateHead(HEAD_META);
 
-  /* Progressive image reveal once hero bg decodes */
-  if (!slowConn) {
-    var heroImg = document.getElementById('hero-bg-img');
-    if (heroImg) {
-      var revealHero = function () { heroImg.style.opacity = '1'; };
-      if (heroImg.complete && heroImg.naturalWidth > 0) {
-        revealHero();
-      } else {
-        heroImg.addEventListener('load', revealHero, { once: true });
+  initHero(appEl);
+  initScrollLinks(appEl);
+  initMenu(appEl);
+  initFaq(appEl);
+  initCarousel(appEl);
+  initNewsletter(appEl);
+}
+
+/* ─── Behaviour ─────────────────────────────────────────────────────────── */
+
+function initHero(root) {
+  const img = root.querySelector('#dv-hero-img');
+  if (!img) return;
+  const reveal = () => img.classList.add('is-loaded');
+  if (img.complete && img.naturalWidth > 0) reveal();
+  else img.addEventListener('load', reveal, { once: true });
+}
+
+function closeMenu(root) {
+  const menu = root.querySelector('#dv-menu');
+  if (!menu || !menu.classList.contains('is-open')) return;
+  menu.classList.remove('is-open');
+  menu.setAttribute('aria-hidden', 'true');
+  root.querySelector('#dv-burger').setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+function initMenu(root) {
+  const menu = root.querySelector('#dv-menu');
+  const burger = root.querySelector('#dv-burger');
+  burger.addEventListener('click', () => {
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  });
+  root.querySelector('#dv-menu-close').addEventListener('click', () => closeMenu(root));
+}
+
+function initScrollLinks(root) {
+  root.querySelectorAll('[data-scroll]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.getElementById(link.dataset.scroll);
+      if (!target) return;
+      e.preventDefault();
+      closeMenu(root);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+function initFaq(root) {
+  const items = root.querySelectorAll('.dv-qa');
+  items.forEach((item) => {
+    item.querySelector('.dv-qa__q').addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.dv-qa__q').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        item.querySelector('.dv-qa__q').setAttribute('aria-expanded', 'true');
       }
-    }
+    });
+  });
+}
+
+function initCarousel(root) {
+  const track = root.querySelector('#dv-track');
+  const cards = Array.from(track.children);
+  const dots = Array.from(root.querySelectorAll('.dv-dot'));
+  const n = STORIES.length;
+  let index = n;                     /* first card of the middle copy */
+
+  function step() {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return cards[0].offsetWidth + gap;
   }
+
+  function paint(animate) {
+    track.classList.toggle('no-anim', !animate);
+    track.style.transform = `translateX(${-index * step()}px)`;
+    cards.forEach((c, i) => {
+      const active = i === index;
+      c.classList.toggle('is-active', active);
+      c.setAttribute('aria-hidden', String(!active));
+      const read = c.querySelector('.dv-story__read');
+      if (read) read.tabIndex = active ? 0 : -1;
+    });
+    dots.forEach((d, i) => {
+      const on = i === index % n;
+      d.classList.toggle('is-active', on);
+      d.setAttribute('aria-current', on ? 'true' : 'false');
+    });
+    if (!animate) void track.offsetWidth;  /* flush so the next move animates */
+  }
+
+  /* Jump (without animation) back to the equivalent card in the middle copy */
+  function normalize() {
+    if (index < n) { index += n; paint(false); }
+    else if (index >= 2 * n) { index -= n; paint(false); }
+  }
+
+  function go(next) {
+    index = next;
+    paint(true);
+  }
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target === track && e.propertyName === 'transform') normalize();
+  });
+
+  root.querySelectorAll('.dv-arrow').forEach((btn) => {
+    btn.addEventListener('click', () => { normalize(); go(index + Number(btn.dataset.dir)); });
+  });
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => { normalize(); go(n + Number(dot.dataset.dot)); });
+  });
+
+  /* Swipe on touch devices */
+  let startX = null;
+  track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) { normalize(); go(index + (dx < 0 ? 1 : -1)); }
+    startX = null;
+  });
+
+  paint(false);
+
+  const onResize = () => {
+    if (!track.isConnected) { window.removeEventListener('resize', onResize); return; }
+    paint(false);
+  };
+  window.addEventListener('resize', onResize);
+}
+
+function initNewsletter(root) {
+  const form = root.querySelector('#dv-newsletter');
+  const input = form.querySelector('input');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input.checkValidity()) { input.reportValidity(); return; }
+    /* No backend yet — acknowledge locally. */
+    form.classList.add('is-done');
+    input.value = '';
+    input.placeholder = 'Thanks — you’re on the list';
+  });
 }
