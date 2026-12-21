@@ -378,17 +378,22 @@ function initScrollLinks(root) {
 
 function initFaq(root) {
   const items = root.querySelectorAll('.dv-qa');
+
+  function setOpen(item) {
+    items.forEach((other) => {
+      const open = other === item;
+      other.classList.toggle('is-open', open);
+      other.querySelector('.dv-qa__q').setAttribute('aria-expanded', String(open));
+    });
+  }
+
   items.forEach((item) => {
-    item.querySelector('.dv-qa__q').addEventListener('click', () => {
-      const willOpen = !item.classList.contains('is-open');
-      items.forEach((other) => {
-        other.classList.remove('is-open');
-        other.querySelector('.dv-qa__q').setAttribute('aria-expanded', 'false');
-      });
-      if (willOpen) {
-        item.classList.add('is-open');
-        item.querySelector('.dv-qa__q').setAttribute('aria-expanded', 'true');
-      }
+    /* A closed item opens from a click anywhere on its box. An open item only
+       closes from its question row, so the answer text stays selectable. */
+    item.addEventListener('click', (e) => {
+      const onQuestion = !!e.target.closest('.dv-qa__q');
+      if (!item.classList.contains('is-open')) setOpen(item);
+      else if (onQuestion) setOpen(null);
     });
   });
 }

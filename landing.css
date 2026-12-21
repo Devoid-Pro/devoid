@@ -714,7 +714,10 @@
   background: #fff;
   border: 1px solid var(--dv-border);
   padding: 23px;   /* Figma strokes are inside: 24px − 1px border */
+  transition: border-color .2s ease;
 }
+.dv-qa:not(.is-open) { cursor: pointer; }
+.dv-qa:not(.is-open):hover { border-color: #b9c9d2; }
 .dv-qa__q {
   width: 100%;
   min-height: 34px;
